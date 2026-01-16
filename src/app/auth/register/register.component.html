@@ -1,0 +1,128 @@
+<div #registerCard class="container-fluid position-relative">
+    <div class="row my-3 d-flex justify-content-center py-5">
+        <div class="col-lg-5">
+            <div class="card p-3">
+                <form [formGroup]="form">
+                    <div class="row">
+                        <div class="mb-2">
+                            <label class="form-label">Name</label>
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <input class="form-control" type="text" formControlName="U_firstName"
+                                        placeholder="First Name">
+                                    <div *ngIf="form.get('U_firstName')?.invalid && form.get('U_firstName')?.touched"
+                                        class="text-danger">
+                                        First Name is required
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 mt-small-2">
+                                    <input class="form-control" type="text" formControlName="U_lastName"
+                                        placeholder="Last Name">
+                                    <div *ngIf="form.get('U_lastName')?.invalid && form.get('U_lastName')?.touched"
+                                        class="text-danger">
+                                        Last Name is required
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-2 col-md-12">
+                            <label class="form-label">Email</label>
+                            <input class="form-control" type="email" formControlName="U_email" placeholder="Email">
+                            <div *ngIf="form.get('U_email')?.invalid && form.get('U_email')?.touched"
+                                class="text-danger">
+                                Valid Email is required
+                            </div>
+                        </div>
+
+                        <div class="mb-2 col-lg-6">
+                            <label class="form-label">City</label>
+                            <input class="form-control" type="text" formControlName="U_cityName" placeholder="City">
+                            <div *ngIf="form.get('U_cityName')?.invalid && form.get('U_cityName')?.touched"
+                                class="text-danger">
+                                City is required
+                            </div>
+                        </div>
+
+                        <div class="mb-2 col-lg-6">
+                            <label class="form-label">State</label>
+                            <select class="form-control" formControlName="U_stateId">
+                                <option value="" disabled selected>Choose</option>
+                                <option *ngFor="let state of states" [value]="state.ST_id">{{ state.ST_name }}</option>
+                            </select>
+                            <div *ngIf="form.get('U_stateId')?.invalid && form.get('U_stateId')?.touched"
+                                class="text-danger">
+                                State is required
+                            </div>
+                        </div>
+
+                        <div class="mb-2 col-lg-6">
+                            <label class="form-label">Mobile Number</label>
+                            <div class="m-0 p-0 position-relative">
+                                <input [readOnly]="isOtpSent" class="form-control" type="text" formControlName="U_phone"
+                                    placeholder="Mobile Number" [mask]="'0000000000'" />
+                                <span *ngIf="numberIsVerified" class="green-tick">✔</span>
+                            </div>
+
+                            <div *ngIf="form.get('U_phone')?.invalid && form.get('U_phone')?.touched"
+                                class="text-danger">
+                                Valid 10-digit Mobile Number is required
+                            </div>
+                        </div>
+
+                        <div *ngIf="!isOtpSent&&form.get('U_phone')?.value&&form.get('U_phone')?.valid"
+                            style="display: flex; align-items: end;" class="col-lg-6">
+                            <button style="height: 42px;" type="button" class="btn-procto btn-procto-secondary"
+                                (click)="sendOtp()">Send OTP</button>
+                        </div>
+
+                        <div *ngIf="isOtpSent&&!numberIsVerified" class="mb-2 col-lg-6">
+                            <label class="form-label">OTP</label>
+                            <div class="m-0 p-0 position-relative">
+                                <input class="form-control" type="text" formControlName="otp" placeholder="OTP"
+                                    [mask]="'000000'" />
+                                <!-- <span *ngIf="form.get('otp')?.valid" class="otpSubmitBtn" (click)="submitOtp()">Submit OTP</span> -->
+                                <span *ngIf="resendDisabled" class="otpResendBtn">
+                                    Resend OTP in {{ countdown }}s
+                                </span>
+
+                                <!-- <span *ngIf="resendDisabled" class="otpResendBtn">
+                  Resend OTP in {{ countdown }}s
+                </span> -->
+
+                                <span *ngIf="!resendDisabled" (click)="sendOtp()">Resend OTP</span>
+                            </div>
+                            <!-- <div *ngIf="form.get('otp')?.invalid && form.get('otp')?.touched" class="text-danger">
+                Valid 6-digit OTP is required
+              </div> -->
+                            <button type="button" *ngIf="form.get('otp')?.valid" (click)="submitOtp()"
+                                class="btn-procto btn-procto-primary mt-2">Verify Number</button>
+
+                        </div>
+
+
+                        <div class="col-md-12 mt-3">
+                            <input formControlName="U_consent" style="cursor: pointer;" type="checkbox">
+                            <span
+                                [ngClass]="{'text-danger':form.get('U_consent')?.invalid&&form.get('U_consent')?.touched}"
+                                class="ml-2 color-primary">I authorize to give consent for all future
+                                communications.</span>
+                        </div>
+
+                        <div class="col-md-12 mt-3">
+                            <span style="text-decoration: underline; cursor: pointer;" class="color-primary"
+                                routerLink="/login">Already registered?</span>
+                        </div>
+
+                        <div class="mb-2 col-md-12 d-flex justify-content-center gap-2 mt-4">
+                            <button (click)="onSubmit()" type="button"
+                                class="btn-procto btn-procto-primary">Register</button>
+                            <button type="button" class="btn-procto btn-procto-primary" routerLink="/">Back</button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
